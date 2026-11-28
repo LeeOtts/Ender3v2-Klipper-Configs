@@ -14,36 +14,56 @@ In this repository, you will find three essential configuration files: `printer.
 - **Simplified Customization**: Our configuration files are designed to be easily customizable, empowering you to tailor the settings to your specific requirements or modifications. Feel free to tweak and refine the configurations as needed to achieve the desired outcome.
 
 
-## Adaptive meshing and KAMP purge
+## Adaptive meshing and purge (no KAMP needed)
 
-Adaptive meshing (probing only the area your print actually uses) is now built into Klipper, so `START_PRINT` simply calls `BED_MESH_CALIBRATE ADAPTIVE=1`. The old KAMP `Adaptive_Meshing.cfg` is no longer needed. If you are upgrading from an older copy of this config, delete `Adaptive_Meshing.cfg` (or `Adaptive_Mesh.cfg`) and remove its `[include ...]` line from your `printer.cfg`.
+This config no longer uses KAMP, so there is nothing extra to install.
 
-The adaptive purge line still comes from KAMP (`Line_Purge.cfg`). Find out more about KAMP, https://github.com/kyleisah/Klipper-Adaptive-Meshing-Purging
+- **Adaptive bed mesh**: built into Klipper. `START_PRINT` calls `BED_MESH_CALIBRATE ADAPTIVE=1`, which probes only the area your print actually uses. It needs `[exclude_object]` (already in `printer.cfg`) and object processing turned on in Moonraker (see Getting Started).
+- **Adaptive purge line**: `Line_Purge.cfg` is a standalone macro included in this repo. It was originally adapted from KAMP, but you only need this one file, not the KAMP repo or its Moonraker update manager entry.
 
-This config targets current Klipper (v0.13 and later). Older copies of this config will not start on current Klipper because `max_accel_to_decel` was removed; it is replaced here by `minimum_cruise_ratio`.
+### Upgrading from an older copy of this config
+
+- Delete `Adaptive_Meshing.cfg` (or `Adaptive_Mesh.cfg`) and remove its `[include ...]` line from your `printer.cfg`.
+- If you installed KAMP separately (for example a `KAMP_Settings.cfg` include or a `[update_manager Klipper-Adaptive-Meshing-Purging]` section in `moonraker.conf`), remove those too.
+- This config targets current Klipper (v0.13 and later). Older copies will not start on current Klipper because `max_accel_to_decel` was removed; it is replaced here by `minimum_cruise_ratio`.
 
 ## Getting Started
 
-To embark on this journey of enhanced printing capabilities, follow these steps:
+  1. Clone or download this repository to get `printer.cfg` (or `4.2.2_printer.cfg` for a 4.2.2 board), `macros.cfg` and `Line_Purge.cfg`.
 
-  1. Clone or download this repository to obtain the `printer.cfg`, `macros.cfg` and `Line_Purge.cfg` files.
+  2. In Mainsail, copy the contents of `printer.cfg` into your existing `printer.cfg`, then add `macros.cfg` and `Line_Purge.cfg` to the same folder.
 
-  2. If you are using Mainsail, copy and paste the contents of the `printer.cfg` file into your existing `printer.cfg` file.
-   add the following files to the same directory as the `printer.cfg` file:
-   `macros.cfg` and `Line_Purge.cfg`
+  3. Turn on object processing in `moonraker.conf` so Klipper knows where each object is (used by the adaptive mesh, the purge line and Exclude Object):
 
-  3. You will also need to ensure the following is defined in moonraker.conf:
-  
+      ```
       [file_manager]
       enable_object_processing: True
+      ```
 
-  4. Replace the slicer's custom start and end g-code scripts with:
+     Restart Moonraker after changing it. Files uploaded before this change will not have object data, so re-upload them.
 
-      Starting G-Code:
-        START_PRINT BED_TEMP={material_bed_temperature_layer_0} EXTRUDER_TEMP={material_print_temperature_layer_0} 
+  4. Set your slicer's start and end G-code:
 
-      Ending G-Code:
-        END_PRINT
+      Cura start G-code:
+      ```
+      START_PRINT BED_TEMP={material_bed_temperature_layer_0} EXTRUDER_TEMP={material_print_temperature_layer_0}
+      ```
 
-  5. Enjoy the benefits of Klipper firmware and witness the remarkable improvements in your printing endeavors.
+      Bambu Studio / Orca Slicer start G-code:
+      ```
+      START_PRINT BED_TEMP=[bed_temperature_initial_layer_single] EXTRUDER_TEMP=[nozzle_temperature_initial_layer]
+      ```
 
+      End G-code (all slicers):
+      ```
+      END_PRINT
+      ```
+
+     Cura needs nothing extra for object data, since Moonraker adds it on upload. In Bambu Studio, "Exclude objects" must be on (the presets below already have it on).
+
+  5. Enjoy the benefits of Klipper firmware.
+
+## Slicer profiles
+
+- **Cura**: `SlicerProfiles/*.curaprofile`
+- **Bambu Studio**: `SlicerProfiles/BambuStudio/` has a printer, process and filament preset converted from the Cura profile. Import them with File > Import > Import Configs... and select all three `.json` files. Enable the Creality Ender-3 V2 0.4 nozzle system preset first, since these presets build on it. Then pick printer "Ender-3 V2 Sprite Klipper", process "0.20mm Klipper Sprite @Ender3V2" and filament "PLA Klipper Sprite @Ender3V2". The start/end G-code and Exclude objects are already set.
