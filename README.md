@@ -4,7 +4,7 @@ Welcome to the repository that houses meticulously crafted configuration files f
 
 ## Overview
 
-In this repository, you will find four essential configuration files: `printer.cfg`, `macros.cfg`, `Adaptive_Meshing.cfg`, `Line_Purge.cfg`. These files have been expertly tailored to optimize the performance of your modified Ender 3 V2 printer, enabling you to push the boundaries of print quality, accuracy, and speed.
+In this repository, you will find three essential configuration files: `printer.cfg`, `macros.cfg` and `Line_Purge.cfg`. These files have been expertly tailored to optimize the performance of your modified Ender 3 V2 printer, enabling you to push the boundaries of print quality, accuracy, and speed.
 
 ## Features
 
@@ -14,23 +14,23 @@ In this repository, you will find four essential configuration files: `printer.c
 - **Simplified Customization**: Our configuration files are designed to be easily customizable, empowering you to tailor the settings to your specific requirements or modifications. Feel free to tweak and refine the configurations as needed to achieve the desired outcome.
 
 
-## This config uses KAMP
+## Adaptive meshing and KAMP purge
 
-- **What is KAMP?**
+Adaptive meshing (probing only the area your print actually uses) is now built into Klipper, so `START_PRINT` simply calls `BED_MESH_CALIBRATE ADAPTIVE=1`. The old KAMP `Adaptive_Meshing.cfg` is no longer needed. If you are upgrading from an older copy of this config, delete `Adaptive_Meshing.cfg` (or `Adaptive_Mesh.cfg`) and remove its `[include ...]` line from your `printer.cfg`.
 
-KAMP is a project that was created by kyleisah to simplify the usage of adaptive meshing on Klipper-based 3D printers. Adaptive meshing is the practice of using values from a gcode file to define a mesh's dimensions. This gives you the benefits of using a bed mesh, but only specifically where it is needed, without passing a bunch of variables around. KAMP was designed with simplicity in mind! 
+The adaptive purge line still comes from KAMP (`Line_Purge.cfg`). Find out more about KAMP, https://github.com/kyleisah/Klipper-Adaptive-Meshing-Purging
 
-Find out more about Kamp, https://github.com/kyleisah/Klipper-Adaptive-Meshing-Purging
+This config targets current Klipper (v0.13 and later). Older copies of this config will not start on current Klipper because `max_accel_to_decel` was removed; it is replaced here by `minimum_cruise_ratio`.
 
 ## Getting Started
 
 To embark on this journey of enhanced printing capabilities, follow these steps:
 
-  1. Clone or download this repository to obtain the `printer.cfg`, `macros.cfg`, `Line_Purge.cfg`, and `Adaptive_Meshing.cfg` files.
+  1. Clone or download this repository to obtain the `printer.cfg`, `macros.cfg` and `Line_Purge.cfg` files.
 
   2. If you are using Mainsail, copy and paste the contents of the `printer.cfg` file into your existing `printer.cfg` file.
    add the following files to the same directory as the `printer.cfg` file:
-   `macros.cfg`, `Line_Purge.cfg`, and `Adaptive_Meshing.cfg`
+   `macros.cfg` and `Line_Purge.cfg`
 
   3. You will also need to ensure the following is defined in moonraker.conf:
   
