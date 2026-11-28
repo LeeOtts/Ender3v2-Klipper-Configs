@@ -1,0 +1,62 @@
+{
+    "type": "machine",
+    "name": "Ender-3 V2 Sprite Klipper",
+    "inherits": "Creality Ender-3 V2 0.4 nozzle",
+    "from": "User",
+    "version": "02.00.00.02",
+    "instantiation": "true",
+    "printer_settings_id": "Ender-3 V2 Sprite Klipper",
+    "gcode_flavor": "klipper",
+    "printable_area": [
+        "0x0",
+        "235x0",
+        "235x235",
+        "0x235"
+    ],
+    "printable_height": "250",
+    "extruder_type": [
+        "Direct Drive"
+    ],
+    "retraction_length": [
+        "0.8"
+    ],
+    "retraction_speed": [
+        "50"
+    ],
+    "deretraction_speed": [
+        "50"
+    ],
+    "z_hop": [
+        "0"
+    ],
+    "machine_max_acceleration_extruding": [
+        "3000",
+        "3000"
+    ],
+    "machine_max_acceleration_retracting": [
+        "3000",
+        "3000"
+    ],
+    "machine_max_acceleration_travel": [
+        "3000",
+        "3000"
+    ],
+    "machine_max_acceleration_x": [
+        "3000",
+        "3000"
+    ],
+    "machine_max_acceleration_y": [
+        "3000",
+        "3000"
+    ],
+    "machine_max_speed_x": [
+        "300",
+        "300"
+    ],
+    "machine_max_speed_y": [
+        "300",
+        "300"
+    ],
+    "machine_start_gcode": "START_PRINT BED_TEMP=[bed_temperature_initial_layer_single] EXTRUDER_TEMP=[nozzle_temperature_initial_layer]",
+    "machine_end_gcode": "END_PRINT"
+}
